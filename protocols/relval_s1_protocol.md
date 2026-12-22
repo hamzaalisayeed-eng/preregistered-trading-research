@@ -1,0 +1,53 @@
+# RELVAL S1 protocol: MNQ/MES relative value and lead-lag (committed before any outcome statistic)
+
+Date 2026-12-19. Branch `relval/s1`. Ledger family `relval_s1` (ledger protocol `relval_s1`). Trial cap 120; the grid below is 51 cells = the declared N for BH and for the deflated Sharpe. Nothing is added after seeing results; every extra cell would be a new trial and is not planned.
+
+Prior work not repeated: HF-META S0 (residual z-score reversion, 12 cells, no edge), S0b (reel NQ/ES stat-arb, does not replicate, net STRESS about -$84 per 10-MNQ unit), FORGE r3 T3 pair legs (lose). Costs per round turn dominate at trade rates above a few per day. Hence this protocol also computes the break-even IC before reading any lead-lag number.
+
+## Data and windows
+- MNQ and MES 1-minute bars from `state/forge/{MNQ,MES}_train.npz` (copied from the FORGE base; same `forge.data` loader). NQ and ES are not used: the stat-arb reference result already used the micro pair, and the micro bars are what is tradable on the account. Stated, not a silent drop.
+- RTH matrices built with the S0 `build` function (ET 09:35-15:59, 385 minutes per session, unadjusted prices, a roll-contaminated remainder of a session is masked by `roll_ok`, minutes where either symbol is missing are NaN). All legs aligned by UTC minute timestamp (intersection).
+- DEV 2019-01-01..2022-12-31 for every outcome statistic and every selection. Locked 2023-01-01..2026-03-12: ONE pass per frozen candidate, only if a candidate is frozen. After 2026-10-13 sealed. The run script slices to DEV on load and asserts `max(session) <= 20221231`.
+- Everything is flat by 15:59 ET (exits never cross the session end); prop-firm's flat-by-16:10 constraint is therefore met, except arm C (see below).
+
+## Sizing (stated)
+Notional-neutral ratio: MNQ is $2/point, MES $5/point. n_MES per MNQ = 2 P_MNQ / (5 P_MES) computed at the signal bar close from information at that time, about 1.2. Unit trade = 5 MNQ vs max(1, round(5 r)) MES (whole contracts, so the hedge is only approximately neutral; leg-level P&L is reported separately). Single-leg arms trade 1 MNQ (or 1 MES where stated).
+
+## Costs
+Harness `cost_points` x point value per round turn per contract: MNQ BASE $1.72 / STRESS $2.22; MES BASE $2.47 / STRESS $3.72 (incl. spread; the MNQ exchange fee is an unverified harness placeholder, flagged). BOTH legs charged on every pair trade. The harness stop-slippage rule (+$1.00 MNQ / +$2.50 MES) applies to stop exits; this protocol has NO stop orders (time or convergence exits at the next bar open), so it is inapplicable and not charged in the base scenarios. Explicit slippage sensitivity: +1 tick adverse on every fill (entry and exit, each leg), i.e. +$1.00 per MNQ round turn and +$2.50 per MES round turn added on top of STRESS. Fills: signal at close of minute t, entry at OPEN of minute t+1, exit at OPEN of the exit minute. No latency or queue model.
+
+## Arm A: ratio dislocation (16 cells)
+Signal: lr_t = ln(C_MNQ / C_MES) at minute close, unadjusted. Over the previous W valid minutes of the SAME session (current excluded; signals start when W valid priors exist) take the median m and MAD; z_t = (lr_t - m) / (1.4826 MAD). Entry when |z_t| >= k. Rich leg is sold: z > 0 means MNQ rich, short MNQ and long MES. Non-overlapping within a session. W in {60, 240}, k in {2, 3}; exit in {time 15, time 30, time 60, convergence}. Convergence exit: first minute t' > t where lr crosses back through the entry median m, filled at open of t'+1, capped at 60 minutes (time exit at the cap). Trades whose exit would fall after the session end are skipped (declared, counted in the event table). 2 x 2 x 4 = 16 cells.
+
+## Arm B: lead-lag (26 cells)
+Returns are 1-minute log returns (bp). Two directions: X leads Y with (X, Y) = (MES, MNQ) or (MNQ, MES).
+- B1, 10 cells: partial information coefficient at lag L = 1..5 on 1-minute returns: corr(e_X[t], r_Y[t+L]) with e_X = r_X[t] - b r_Y[t], b the pooled DEV regression slope (a diagnostic statistic, not a trading rule), so the lead is the part of X's move that Y's own contemporaneous move does not explain. p-value two-sided, day-clustered bootstrap.
+- B2, 8 cells: predictor window p in {1, 5} minutes, forward window f in {1, 5} minutes (from the close of t to the close of t+f), partial IC of the p-minute X return (net of b x Y's p-minute return) on Y's forward f-minute return, both directions.
+- B3, 8 cells: tradable version, p in {1, 5}, f in {1, 5}, both directions. Signal s = r_X(p) - r_Y(p) (bp, p-minute returns ending at close of t); trade LEAD-LAG CATCH-UP in Y alone: long Y if s > 0, short if s < 0, only when |s| >= the 90th percentile of |s| over the previous 5 sessions (causal, per-session constant); enter at open t+1, exit at open t+1+f; non-overlapping, single contract, costed on the one leg. Fill price differs from the IC target start (close t); the trade cell is the honest one.
+- Break-even IC (declared): for a single-leg strategy trading every signal with information coefficient IC, expected gross per trade is IC x sigma_f x E|z| with E|z| = sqrt(2/pi) = 0.798 for a normal signal; break-even IC = cost per round turn in bp / (0.798 x sigma_f), cost = leg STRESS cost / (point value x mean price) and sigma_f = sd of the forward f-minute return. Reported for each (p, f, leg) and set against the measured IC with its CI. Expected conclusion (declared in advance): the break-even exceeds the measured IC by a large factor.
+
+## Arm C: close-to-open relative move (3 cells; mechanism test, NOT tradable on the account)
+Relative move in the last w minutes of RTH, w in {5, 15, 30}: d_w = ln(C_MNQ[15:59]/C_MNQ[15:59-w]) - ln(C_MES[15:59]/C_MES[15:59-w]). Target: next-session open relative move from 15:59 close to the next session's first-minute open (09:35 bar, roll-clean sessions only, consecutive trading sessions in the matrix). Measure partial-free IC (Pearson), day-clustered CI, and the two-leg P&L of trading continuation (if d_w > 0 long MNQ short MES, 5 vs ~6, hold overnight, entry at 15:59 close, exit at next open), both legs costed STRESS. The position is held overnight, so it breaks prop-firm's flat-by-16:10 ET rule: this arm is reported only as a mechanism test and is excluded from the freeze.
+
+## Arm D: divergence breakout (6 cells)
+Non-overlapping 5-minute bars within a session; r5 is the 5-minute log return of each leg. Divergence: sign(r5_MNQ) != sign(r5_MES) and |r5_MNQ - r5_MES| >= k x sd, with sd = standard deviation of (r5_MNQ - r5_MES) over the previous 60 valid 5-minute bars (flat sequence in time order across sessions, current excluded, need 60 priors). Direction: continuation of the leg with the larger absolute 5-minute return (the bigger-notional move at equal contract counts is judged by |r5| times its leg notional per contract; MNQ $2 x ~3 vs MES $5 x 1 gives MNQ about 1.2 times the MES notional, so the comparison is on |r5| x notional per contract); trade MNQ only (1 contract) in that direction. Entry at the open of the next minute after the 5-minute bar close, exit hold h in {5, 15} minutes. k in {1.5, 2, 3}. 3 x 2 = 6 cells.
+
+## Metrics (all cells, DEV only)
+Events, trades per year; net STRESS per trade (pair) and per leg (gross, cost, net for each leg); net BASE; net STRESS with the +1 tick slippage; hit rate; alpha versus always-long for single-leg trades (alpha = mean(side x r) - mean(side) x mean(r), day-clustered CI); IC with day-clustered 95% bootstrap CI for B1/B2/C; top-5 days share (sum of the five best daily net P&L / total net P&L, defined when total > 0); per-year table of net STRESS; placebo; deflated Sharpe.
+- Day clustering: 2,000 bootstrap resamples of whole sessions, seed 20261219. p-value for a P&L cell = share of resamples with mean net STRESS <= 0 (one-sided, +1 smoothing). p for an IC cell = two-sided from the resampled IC distribution.
+- Placebo, 2,000 draws, shuffled timing: for each P&L cell, every trade keeps its side, hold and size but its entry minute is redrawn uniformly among valid minutes of its own session; the P&L is recomputed on the same legs. Gross capture and the p-value (share of draws with mean gross >= observed) are reported. For arm C the placebo permutes the signal across sessions.
+- DSR: probabilistic Sharpe of the daily net STRESS P&L, deflated by N = 51 declared trials with the cross-cell variance of Sharpe estimates, skew and kurtosis corrected (Bailey and Lopez de Prado).
+- BH-FDR at q = 0.10 across all 51 cell p-values.
+- Plateau: for a cell, the neighbours are the cells that differ in exactly one parameter (W, k, exit rule/horizon, p, f, direction); plateau = fraction of neighbours (inside the same arm) with net STRESS > 0.
+
+## Freeze rule (fixed now)
+At most 2 candidates, chosen only among tradable P&L cells of arms A, B3 and D (not C, not IC cells). A cell is frozen iff all hold on DEV: (1) BH-selected; (2) net STRESS per trade > 0 in EACH DEV year (2019 is a partial year from the first micro bars; its trades-per-year test is pro-rated); (3) >= 40 trades per year; (4) top-5 days share <= 50%; (5) net STRESS stays > 0 with the +1 tick per fill slippage; (6) plateau >= 80%; (7) placebo p <= 0.05. If more than 2 pass, the 2 with the highest net STRESS per trade. ZERO is a valid and honest outcome and is the expected one. The rule is never relaxed after seeing results. A freeze commit (cell spec, parameters, sha256 of the code files) precedes any 2023+ computation.
+
+## Locked verdict rule (fixed now)
+Each frozen candidate is run once on 2023-01-01..2026-03-12 with unchanged code. SUPPORTED iff net STRESS per trade > 0 with day-clustered one-sided p <= 0.05/m (m = number of frozen candidates), net STRESS with +1 tick slippage > 0, >= 40 trades per year, positive in at least 2 of the 3 full locked years (2023, 2024, 2025), single-leg cells additionally alpha-vs-long CI lower bound > 0, placebo p <= 0.05. NOT SUPPORTED iff net STRESS per trade <= 0. Anything else is INCONCLUSIVE and counts as not confirmed. SUPPORTED only earns the right to a request for one sealed-window read from the user; it never means deploy.
+
+## Tests (`tests/hfmeta/test_relval_s1.py`)
+Leg alignment by timestamp; no look-ahead at 5 prefix cuts (signals and trade lists identical on truncated data for completed bars); ratio median/MAD trailing-only; cost charged on both legs; DEV-only assertion. Real pytest exit status read, no pipe.
+
+## Expected result (stated before running)
+Costs for the pair (about $33 STRESS per 5-vs-6 unit; about 2.6 bp round-turn of notional) exceed any plausible 1-minute ratio reversion; lead-lag IC is expected to be near zero and well below break-even. The honest outcome is probably zero candidates.

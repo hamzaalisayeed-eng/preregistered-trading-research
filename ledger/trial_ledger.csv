@@ -1,0 +1,128 @@
+date,protocol,family,n_variants,note
+2026-11-26,legacy,all,13447,Ledger 13318 + 129 B2 cells; excludes span reads listed in the audit files. Later rows are appended by the maintainer or TrialLedger.add
+2026-11-29,rc_wf_event_l1,rc_nowick_event,36,R-C event study layer 1 (36 cells x 5 horizons)
+2026-11-29,rc_wf_event_l2,rc_nowick_event,42,R-C event study layer 2 context filters (42 cells x 5 horizons)
+2026-11-29,rc_wf_plumbing,rc_nowick_strategy,3,R-C plumbing cells H1-H3 (not candidates)
+2026-11-29,rc_shape,rc_shape_layer,48,"24-point grid on the H1 plumbing stream, REALISTIC and STRESS re-choice"
+2026-11-29,rc_shape,rc_shape_layer,12,"roster mechanics (A1, B1): 6 points each; counted 12 of the 24 pre-registered"
+2026-11-29,rb_ports,rb_ports,16,"8 published strategies x MNQ/MES, frozen parameters, anchored WF 2011-2026"
+2026-11-29,rb_roster,rb_roster,28,28 roster cells replayed over all store years (strict_next_open)
+2026-11-29,rb_shape,rb_shape,128,8-cell shape grid x 16 scored streams
+2026-11-29,ra_marketplace,tp,7,TP0-TP4 + 2 placebo cells
+2026-11-29,ra_marketplace,nb,8,"NB0-NB4, NB7 + 2 placebo cells"
+2026-11-29,ra_marketplace,pb,12,PB0-PB7 + 4 placebo cells
+2026-11-29,ra_marketplace,exits,11,"TPX1-2, NBX4/8/10, PBX1-3 x tf1/5 (fit on train only)"
+2026-11-30,w3_rescore,streams,52,"52 stream cells re-scored by prop objective (descriptive windows/sizes, no selection)"
+2026-11-30,w3_persistence,regime,9,3 trailing windows x 3 test types
+2026-11-30,w3_shape,exit_shapes,684,114 cells (6 sources x 19 exit shapes) x 6 size/policy grid points; cap counts cells = 175 total
+2026-11-30,t0_pb_rev,t0_pb_tick,26,17 convention cells + 9 prop cells (3 streams x 10/25/50 micros; STRICT/BASE/GENEROUS and rolling/bootstrap are parameters)
+2026-11-30,s1_wf,s1_gate1_F1,64,S1 gate-1 cells F1 (rule x NQ/ES)
+2026-11-30,s1_wf,s1_gate1_F2,56,S1 gate-1 cells F2 (rule x NQ/ES)
+2026-11-30,s1_wf,s1_gate1_F3,48,S1 gate-1 cells F3 (rule x NQ/ES)
+2026-11-30,s1_wf,s1_gate1_F4,50,S1 gate-1 cells F4 (rule x NQ/ES)
+2026-11-30,w3_x500,scoring_variants,45,5 top streams x 3 sizes x 3 profit caps descriptive sensitivity; no new strategy cells
+2026-11-30,s2_wf,s2_F1,72,Gate 1 cells (screen); no cell added after results
+2026-11-30,s2_wf,s2_F2,40,Gate 1 cells (screen); no cell added after results
+2026-11-30,s2_wf,s2_F3,40,Gate 1 cells (screen); no cell added after results
+2026-11-30,s2_wf,s2_F4,30,Gate 1 cells (screen); no cell added after results
+2026-11-30,s2_wf,s2_F5,24,Gate 1 cells (screen); no cell added after results
+2026-11-30,pbopt_wf,pbopt_grid,105,48 World-B + 30 World-T cells + 9 prop + 18 fill scenarios; no cell added after results
+2026-11-30,eagh_wf,eagh_trend,8,"EA-GH Gate 1 cells (EA x {MNQ,MES}); no Gate 2 cells (no survivor)"
+2026-11-30,eagh_wf,eagh_meanrev,4,"EA-GH Gate 1 cells (EA x {MNQ,MES}); no Gate 2 cells (no survivor)"
+2026-11-30,eagh_wf,eagh_momentum,2,"EA-GH Gate 1 cells (EA x {MNQ,MES}); no Gate 2 cells (no survivor)"
+2026-11-30,eagh_wf,eagh_dangerous,2,"EA-GH Gate 1 cells (EA x {MNQ,MES}); no Gate 2 cells (no survivor)"
+2026-12-01,re1_rev,re1_orb_nb_family,138,"RE-1: 68 direction rules, 3 leg-C composites/noise band, 5 cutoffs, 2 filters, 18 tick cells, 22 bar-proxy cells, 12 prop cells, 8 frozen scorings; 24 descriptive size regressions not counted"
+2026-12-01,propv1_score,propv1_cell,1,"C2_crabel_MES 3 micros: 8 evaluations (bundles RULESET_A/STRICTER/BASE/STRICT, k 1/1.5/2, zero-edge, sensitivities at 5 micros)"
+2026-12-01,propv1_score,propv1_cell,1,"C2_crabel_MES 5 micros: 16 evaluations (bundles RULESET_A/STRICTER/BASE/STRICT, k 1/1.5/2, zero-edge, sensitivities at 5 micros)"
+2026-12-01,propv1_score,propv1_cell,1,"C2_crabel_MES 10 micros: 8 evaluations (bundles RULESET_A/STRICTER/BASE/STRICT, k 1/1.5/2, zero-edge, sensitivities at 5 micros)"
+2026-12-01,propv1_score,propv1_cell,1,"C3_williams_MNQ 3 micros: 8 evaluations (bundles RULESET_A/STRICTER/BASE/STRICT, k 1/1.5/2, zero-edge, sensitivities at 5 micros)"
+2026-12-01,propv1_score,propv1_cell,1,"C3_williams_MNQ 5 micros: 16 evaluations (bundles RULESET_A/STRICTER/BASE/STRICT, k 1/1.5/2, zero-edge, sensitivities at 5 micros)"
+2026-12-01,propv1_score,propv1_cell,1,"C3_williams_MNQ 10 micros: 8 evaluations (bundles RULESET_A/STRICTER/BASE/STRICT, k 1/1.5/2, zero-edge, sensitivities at 5 micros)"
+2026-12-01,propv1_score,propv1_cell,1,"NB0 3 micros: 8 evaluations (bundles RULESET_A/STRICTER/BASE/STRICT, k 1/1.5/2, zero-edge, sensitivities at 5 micros)"
+2026-12-01,propv1_score,propv1_cell,1,"NB0 5 micros: 16 evaluations (bundles RULESET_A/STRICTER/BASE/STRICT, k 1/1.5/2, zero-edge, sensitivities at 5 micros)"
+2026-12-01,propv1_score,propv1_cell,1,"NB0 10 micros: 8 evaluations (bundles RULESET_A/STRICTER/BASE/STRICT, k 1/1.5/2, zero-edge, sensitivities at 5 micros)"
+2026-12-01,propv1_score,propv1_cell,1,"NB0 25 micros: 8 evaluations (bundles RULESET_A/STRICTER/BASE/STRICT, k 1/1.5/2, zero-edge, sensitivities at 5 micros)"
+2026-12-01,propv1_score,propv1_cell,1,"PB0_bar 3 micros: 8 evaluations (bundles RULESET_A/STRICTER/BASE/STRICT, k 1/1.5/2, zero-edge, sensitivities at 5 micros)"
+2026-12-01,propv1_score,propv1_cell,1,"PB0_bar 5 micros: 16 evaluations (bundles RULESET_A/STRICTER/BASE/STRICT, k 1/1.5/2, zero-edge, sensitivities at 5 micros)"
+2026-12-01,propv1_score,propv1_cell,1,"PB0_bar 10 micros: 8 evaluations (bundles RULESET_A/STRICTER/BASE/STRICT, k 1/1.5/2, zero-edge, sensitivities at 5 micros)"
+2026-12-01,propv1_score,propv1_cell,1,"PB0_tick 3 micros: 8 evaluations (bundles RULESET_A/STRICTER/BASE/STRICT, k 1/1.5/2, zero-edge, sensitivities at 5 micros)"
+2026-12-01,propv1_score,propv1_cell,1,"PB0_tick 5 micros: 16 evaluations (bundles RULESET_A/STRICTER/BASE/STRICT, k 1/1.5/2, zero-edge, sensitivities at 5 micros)"
+2026-12-01,propv1_score,propv1_cell,1,"PB0_tick 10 micros: 8 evaluations (bundles RULESET_A/STRICTER/BASE/STRICT, k 1/1.5/2, zero-edge, sensitivities at 5 micros)"
+2026-12-01,propv1_score,propv1_cell,1,"PB2_bar 3 micros: 8 evaluations (bundles RULESET_A/STRICTER/BASE/STRICT, k 1/1.5/2, zero-edge, sensitivities at 5 micros)"
+2026-12-01,propv1_score,propv1_cell,1,"PB2_bar 5 micros: 16 evaluations (bundles RULESET_A/STRICTER/BASE/STRICT, k 1/1.5/2, zero-edge, sensitivities at 5 micros)"
+2026-12-01,propv1_score,propv1_cell,1,"PB2_bar 10 micros: 8 evaluations (bundles RULESET_A/STRICTER/BASE/STRICT, k 1/1.5/2, zero-edge, sensitivities at 5 micros)"
+2026-12-01,propv1_score,propv1_cell,1,"PB2_tick 3 micros: 8 evaluations (bundles RULESET_A/STRICTER/BASE/STRICT, k 1/1.5/2, zero-edge, sensitivities at 5 micros)"
+2026-12-01,propv1_score,propv1_cell,1,"PB2_tick 5 micros: 16 evaluations (bundles RULESET_A/STRICTER/BASE/STRICT, k 1/1.5/2, zero-edge, sensitivities at 5 micros)"
+2026-12-01,propv1_score,propv1_cell,1,"PB2_tick 10 micros: 8 evaluations (bundles RULESET_A/STRICTER/BASE/STRICT, k 1/1.5/2, zero-edge, sensitivities at 5 micros)"
+2026-12-01,propv1_score,propv1_cell,1,"roster_camarilla_fade_MES 3 micros: 8 evaluations (bundles RULESET_A/STRICTER/BASE/STRICT, k 1/1.5/2, zero-edge, sensitivities at 5 micros)"
+2026-12-01,propv1_score,propv1_cell,1,"roster_camarilla_fade_MES 5 micros: 16 evaluations (bundles RULESET_A/STRICTER/BASE/STRICT, k 1/1.5/2, zero-edge, sensitivities at 5 micros)"
+2026-12-01,propv1_score,propv1_cell,1,"roster_camarilla_fade_MES 10 micros: 8 evaluations (bundles RULESET_A/STRICTER/BASE/STRICT, k 1/1.5/2, zero-edge, sensitivities at 5 micros)"
+2026-12-01,propv1_score,propv1_cell,1,"TP0 3 micros: 8 evaluations (bundles RULESET_A/STRICTER/BASE/STRICT, k 1/1.5/2, zero-edge, sensitivities at 5 micros)"
+2026-12-01,propv1_score,propv1_cell,1,"TP0 5 micros: 16 evaluations (bundles RULESET_A/STRICTER/BASE/STRICT, k 1/1.5/2, zero-edge, sensitivities at 5 micros)"
+2026-12-01,propv1_score,propv1_cell,1,"TP0 10 micros: 8 evaluations (bundles RULESET_A/STRICTER/BASE/STRICT, k 1/1.5/2, zero-edge, sensitivities at 5 micros)"
+2026-12-01,pbopt2_tick,pbopt_reserve,15,15 reserve cells (PB2 timing x cap / band C1 / TP 1.0); no cell added after results
+2026-12-01,pbopt2_prop,pbopt_scoring,24,"prop scoring of the survivors (scoring, not selection)"
+2026-12-01,ca1_stress,ca1_stress_cell,1,S1_camarilla_MES as_scored 10 micros: RULESET_A + STRICTER k=1
+2026-12-01,ca1_stress,ca1_stress_cell,1,S1_camarilla_MES one_tick_worse 10 micros: RULESET_A + STRICTER k=1
+2026-12-01,ca1_stress,ca1_stress_cell,1,S1_camarilla_MES one_bar_later 10 micros: RULESET_A + STRICTER k=1
+2026-12-01,ca1_stress,ca1_stress_cell,1,S3_C3_MNQ as_scored 10 micros: RULESET_A + STRICTER k=1
+2026-12-01,ca1_stress,ca1_stress_cell,1,S3_C3_MNQ one_tick_worse 10 micros: RULESET_A + STRICTER k=1
+2026-12-01,ca1_stress,ca1_stress_cell,1,S3_C3_MNQ one_bar_later 10 micros: RULESET_A + STRICTER k=1
+2026-12-01,re2_filter,re2_day_filter,30,30 day-filter cells: 29 single-feature + 1 pair (F1..F30)
+2026-12-01,re2_filter,re2_day_filter_add1,15,"addendum 1: slot0959, 8 bands, 3 PB 1m, 3 PB 15m"
+2026-12-01,re2_filter,re2_day_filter_corr,1,"count correction: 30 single-feature cells + the pair = 31 pre-addendum cells, not 30"
+2026-12-01,re2_sizing,re2_size_cells,22,19 single-predictor size rules + B/A ratio rounding + step-change test + persistence
+2026-12-01,re2_replicate,re2_replication_scoring,10,"replication scoring of the clone (not selection): Q5 bars, C bars, Q5 ticks at 3 latencies"
+2026-12-01,re2_descriptive,re2_descriptive_exits_c_qx,0,targets (3)-(5) descriptive only after the stop rule; no rule cells
+2026-12-01,re3_aggregates,re3_filter_direction_cells,18,"F1,F2 fixed + F3..F9 fitted, two directions (Part B)"
+2026-12-01,re3_econ,re3_econ_2010_2020_cells,9,F1..F9 kept-minus-skipped net per session on the 2010-2020 bars
+2026-12-01,re3_partA,re3_partA_cells,22,"A1-A22 skipped vs taken comparisons and LOPO filter cells (A23-A30 unused, not counted)"
+2026-12-01,re3_partC,re3_partC_cells,6,"clone v2 net per trade and random-side placebo: Q5-15, C, combined x two samples"
+2026-12-01,own1_wf,own1_f1_orb_snapshot,83,"OWN-1 F1 ORB-at-snapshot cells (E1-E10 x exits), recorded before the first run"
+2026-12-01,own1_wf,own1_f2_hold_to_close,32,OWN-1 F2 hold-to-close cells (28 single-entry + 4 flip)
+2026-12-01,own1_wf,own1_f3_filters,36,OWN-1 F3 filters: 12 filters x 3 best parents (VIX floor 16 flagged data-informed)
+2026-12-01,wlive_evaluation,wlive_evaluation_cells,18,"evaluation-plan scoring cells: 3 ledger variants (audited, stop80, stop160) x 3 sizes (5, 7, 10 micros) x 2 periods (all years, 2022-26); each cell holds RULES_NO_DAILY_LIMIT, RULES_DAILY_LIMIT, RULESET_A_old, STRICTER_old and zero-edge baselines; no selection"
+2026-12-09,lf1_rev,lf1_replication_39_169,8,39-169 replication: primary + alternates A1-A7
+2026-12-09,lf1_rev,lf1_screen_cells,126000,LF-1 screen: 105 variants x 5 tf x 5 sessions x 3 entries x 8 exits x 2 symbols (MNQ MES); null draws are not variants
+2026-12-09,lf1_rev,lf1_realism_rerun,1200,conservative entry-bar and K=2/4 re-evaluations of about 300 existing cells x 4 conventions (counted as variants to be safe)
+2026-12-09,lf1_rev,lf1_screen_cells_conservative,126000,"LF-1 re-run of the same 126,000 cells under the conservative entry-bar convention (headline); null draws are not variants"
+2026-12-01,wlive2_evaluation,wlive2_evaluation_cells,12,"W-LIVE-2 scoring cells: 8 (sizes 15, 20, 30, 50 micros x RULES_NO_DAILY_LIMIT / RULES_DAILY_LIMIT x all years) + 4 (20 and 50 micros x NODLL / DLL x 2022-26); each holds the zero-edge baseline, 30 / 50 micros also the XFA-fixed-20 sensitivity; descriptive re-evaluation of 5, 7, 10 micros is not a new cell"
+2026-12-16,forge_rev,forge_screen_cells,710,"FORGE screen: 63 blind strategies, every declared cell x trade symbol on TRAIN, recorded before the first run"
+2026-12-17,forge_rev,hfmeta_s1_cells,96,"HF-META S1: 12 blind high-frequency primaries x 4 cells x 2 symbols on TRAIN, recorded before the first run; screen BH family = whole lock (806)"
+2026-12-17,forge_rev,abs_s1_cells,24,"ABS: 3 blind absorption-at-levels strategies x 4 cells x 2 symbols on TRAIN, recorded before the first run; screen BH family = whole lock"
+2026-12-17,forge_rev,fbl_s1_cells,24,"FBL: 3 blind failed-break-of-level strategies x 4 cells x 2 symbols on TRAIN, recorded before the first run; screen BH family = whole lock"
+2026-12-17,forge_rev,stack_s1_cells,24,"STACK: 3 blind signal-stacking strategies x 4 cells x 2 symbols on TRAIN, recorded before the first run; screen BH family = whole lock"
+2026-12-17,forge_rev,stack_audit,2,"STACK audit v2: DEV-fit 6-score ridge, 30-min hold (primary) and 15-min hold, top-20pct |pred|, evaluated once on CONFIRM 2023-01..2026-03 on MNQ and MES; exploratory"
+2026-12-17,forge_rev,kronos_s0,2,"Kronos-small zero-shot 30-min direction on MNQ and MES, DEV 2019-22 plus clean 2024-07..2026-03; DEV MNQ IC +0.003 (fails rule); Kronos-base not run; exploratory"
+2026-12-17,forge_rev,stack_v3,26,"STACK v3: 24-feature walk-forward ridge+HGB, 3 horizons x 2 learners x 2 q x 2 symbols = 24 plus 2 earlier looks; primary MNQ ridge 30 q20 net STRESS -0.19 bp CI [-1.20,0.78] 2/6 years, rule failed; 60/120-min MNQ variants positive but post-hoc and discounted; exploratory"
+2026-12-17,forge_rev,lowfreq_s1,19,"LF1: 16 variants (8 x MNQ/MES) + 3 earlier looks; primary MNQ ridge RoD 09:45 q50 NOT nominated (CI lower bound < 0, DSR 0.17); DSR trial count used = 43 incl. v3"
+2026-12-16,hfmeta_s0,hfmeta_s0,12,"HF-META S0: MNQ/MES residual reversion feasibility, 12 cells, placebo run is a null check not a variant"
+2026-12-17,hfmeta_s0b,hfmeta_s0b,9,"HF-META S0b: faithful NQ/ES stat-arb reel replication on MNQ/MES, 8 cells + 1 entry-delay sensitivity; placebo is a null check not a variant"
+2026-12-17,forge_rev,explore_s1,305,E1+E2 exploration trial log (258 E1 + 47 E2); S2-C1 frozen for E3
+2026-12-17,explore_s3,explore_s3,4,E3 locked check of S2-C1 on 2023-01..2026-03-12: NOT SUPPORTED (1 candidate x MNQ/MES + 3 neighbouring decision times); DSR N=352 prob 0.004
+2026-12-17,forge_rev,kronos_k2,4,"Kronos K2: A zero-shot-small volatility MNQ DEV (incremental IC over HAR +0.037 CI [+0.017,+0.058] pass; clean +0.073 pass), B fine-tuned small MNQ+MES 2022 (direction IC +0.020 MNQ CI incl 0 fail; vol incremental +0.124/+0.131), C base x16 25pct subsample partial (dir +0.022 fail; vol +0.046 CI lb -0.0002 fail); exploratory"
+2026-12-18,forge_rev,kronos_kv1,20,"Kronos fine-tuned vol forecast as gate/sizer vs HAR control; 2 bases x 5 rules x MNQ/MES; FAIL, no cell passes; 2022 single-year DEV + clean window"
+2026-12-18,events_s1,events_s1,158,"Events S1: 79 (event,window) cells x MNQ/MES on DEV 2019-22; 0 BH-significant; 0 candidates frozen; no confirmation"
+2026-12-10,wave1_rev,WAVE1 C01-C05,698,"housekeeping: 698 WAVE1 trials = 648 cells + 50 replication variants, as stated in the handoff ('698 WAVE1 trials (648 cells + 50 replication variants) to add'); report research_results/wave1_report.md same branch"
+2026-12-10,orb3s_rev,"ORB3S screen cells (MNQ+MES, 6 anchors, 4 windows, 3 modes, 2 entries, 18 exits, 9 filters)",46656,housekeeping: copied from orb3s_trial_counts.csv; TRAIN only; null controls are not variants
+2026-12-10,orb3s_rev,ORB3S pool selections (5 years x K in 5/10/17 nested lists),5,housekeeping: copied from orb3s_trial_counts.csv; forward-chained
+2026-12-10,ext2_rev,U1 NY 30m range / 10m close outside / 2m EMA interaction-respect,10368,"housekeeping: copied from ext2_trial_counts.csv; 2 markets x 72 signal sets x 3 cutoffs x 6 stops x 4 targets, screened on TRAIN"
+2026-12-10,ext2_rev,U2 session high-low / second high-low / acceleration,215040,"housekeeping: copied from ext2_trial_counts.csv; 2 markets x 2 opens x 7 bias x 5 sessions x 3 fractals x 2 positions x 8 accel x 4 tf x 2 stops x 2 targets x 2 max trades, screened on TRAIN"
+2026-12-11,rotate_wf,ROTATE rotation rules (W x metric x K x H) on a 72096-cell library,90,housekeeping: copied from rotate_trial_counts.csv; 3 windows x 3 metrics x 5 K x 2 holding periods; library cells inherited from ORB3S/LF-1/EXT2 and not re-counted
+2026-12-13,forge_rev,forge_round1_cells,446,"housekeeping: FORGE round 1, 30 blind strategies, m = 446 locked trials (cells x trade symbols), 0 passed; count from report headline, no ledger row existed"
+2026-12-17,forge_rev,hfmeta_s2_confirm,70,"housekeeping: HF-META S2 meta-label test, HF-01 and HF-03 primary cells, 2 x (5 model configs x 7 keep fractions), one locked-window read each; result NO LIFT; copied from the branch ledger row"
+2026-12-17,forge_rev,hfmeta_s2_explore,35,"housekeeping: HF-META S2 EXPLORATORY pooled 12 primaries, 5 model configs x 7 keep fractions, one locked-window read; result NO LIFT; copied from the branch ledger row"
+2026-12-18,crossasset_s1,crossasset_s1,160,"CROSSASSET-S1: 160 daily cross-asset trials (H1 40, H2 60, H3 24, H4 36) on PRE 2011-18 and DEV 2019-22; zero frozen, locked window not read"
+2026-12-18,replicate_s1,replicate_s1,8,"R1 Baltussen, R1b both-agree, R2 Gao, R3 Boyarchenko x MNQ/MES; replication, DOES NOT REPLICATE"
+2026-12-18,replicate_s2,replicate_s2,7,N6 replication: R1 TSMOM (5 arms incl control) + R2 vol-managed SPY/QQQ; verdicts DECAYED(weak)/DNR/DNR
+2026-12-18,audit_s1,audit_s1,22,"read-only family-wise audit of saved results: 22 daily net-stress series (LF1-MNQ 14 + LF1-MES 8) plus summary-statistic corrections over STACK v3, EXPLORE-S1, FORGE-ABS, EVENTS-S1; no new trials"
+2026-12-18,forge_rev,forge_r3_screen_cells,205,"FORGE round 3: 50 blind strategies (T1-T7), 205 cells, 217 trials (cells x trade symbols), TRAIN 2019-01-01..2026-03-12, recorded before the first run; BH family m = 927 including rounds 1-2"
+2026-12-18,seqmodel_s1,seqmodel_s1,72,12 configs x 3 targets x 2 symbols; GRU/TCN/transformer on 1m/5m bars; 0 frozen candidates; locked window not read
+2026-12-18,postmortem_s1,postmortem_s1,4,"post-mortem of S2-C1, LF1 V1, STACK v3 hgb120, FORGE r3 T1-06; 4 re-specifications proposed, none run"
+2026-12-19,pre2019_s1,pre2019_s1,3,N17: T1-06 m=0.25 tgt 2.5 primary + no-stop and m=0.15 controls on pre-2019 ES/NQ (2011-2018); DOES NOT REPLICATE; family m=927 from FORGE r3 screen is context only
+2026-12-19,regime_s1,regime_s1,240,"12 signals x 10 trailing-state labels x MNQ/MES DEV 2019-22, BH q0.10: 0 selected, 0 frozen; pre2019/locked not run"
+2026-12-19,relval_s1,relval_s1,51,"RELVAL S1: MNQ/MES ratio dislocation (16), lead-lag IC/trade (26), close-to-open (3), divergence breakout (6); DEV only"
+2026-12-19,drift_s1,drift_s1,24,DRIFT-S1: 24 variants x 4 sizes risk-managed long-biased MNQ drift capture on DEV 2019-22; zero frozen (pass +10pt vs always-long never met); filters cut breach not raise pass; pre-2019 and locked not run
+2026-12-20,ibs_sp500_replication,ibs_sp500_replication,10,IBS card replication on MES 2016-2026-03-12: primary + C1 globex range + C2 exit next day + C3 x4 thresholds + C4 always-long + C6 timing + X1 histdata.com; verdict DOES NOT REPLICATE (alpha-vs-drift t 1.58 < 2)
+2026-12-20,forge_rev,gann_s1,26,"GANN-S1: 4 families (fan bounce, 1x1 break, retracements, time symmetry) x k/m/level variants on MNQ/MES DEV 2019-22; 0 BH-selected, no freeze, no locked read; 4 placebos of 1,000 draws not counted as variants; best cells at 72-81st placebo percentile"
+2026-12-20,highrr_s1,highrr_s1,52,"DEV screen of 52 high-R intraday cells; 9 BH-selected (q 0.098), 8 pass freeze items 1-6; placebo/plateau/MES not run (RAM guard); nothing frozen; locked window untouched"
