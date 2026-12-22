@@ -19,7 +19,7 @@ See `INDEX.md` for the full account and `docs/case_studies.md` for four short st
 
 Most backtested edges are noise that survived a search. This repository keeps the part that is useful to someone else: the workflow that kept the search honest, and the complete count of what was tried.
 
-[YOUR EXPERIENCE: Why did you start this search, what did you expect to find, and what did it feel like to arrive at "nothing" after this many trials? Say what you would do differently.]
+This repo started as an attempt at algorithmic trading. It shows that even if you handle all the preregistration, lookahead bias, costs, regime fitting, parameter switching, monticarlo tests, and much more, you still might not find any profitable edge, especially without high level data.
 
 ## What is in it
 
@@ -39,7 +39,7 @@ idea card -> break-even check (KILL / WEAK / GO) -> protocol committed -> DEV-on
 
 The count of every variant tried feeds the multiple-testing correction, so the strictness of the freeze rule grows with the effort spent.
 
-[YOUR EXPERIENCE: Which step of this workflow saved you from fooling yourself, and which step did you skip or break at some point (and what happened)?]
+To confirm that any successes or failures of a trading strategy are not a result of bias or data leakage, specific time periods in the data are restricted for development, improvement, and testing.
 
 ## Design decisions
 
@@ -71,7 +71,11 @@ Measured in a clean temporary copy outside the source tree, with an isolated int
 - The experiments themselves cannot be re-run from this repository: the market data is licensed and not included, and no research or strategy code is shipped. What can be checked is the method, the break-even arithmetic and the internal consistency of the ledger.
 - Only `researchkit/break_even.py` is code; everything else is documentation and a ledger.
 
-[YOUR EXPERIENCE: What is the one thing you would want a reader to take from the negative result, and what remains a genuinely open question for you?]
+## Takeaway
+
+- No sloppy attempt at strategy research or creation will be able to produce a robust edge in the market
+- Just bar data gives little predictive power, regardless of any indicators derived from those bars
+- Level 2 data-style indicators and data can be estimated using bar data, but these features give little more than what can be found from the bars themselves
 
 ## Honest caveats
 
